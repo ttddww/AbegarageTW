@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS `common_services` (
   `service_id` int(11) NOT NULL AUTO_INCREMENT,
   `service_name` varchar(255) NOT NULL,
   `service_description` TEXT,
+  `service_price` DECIMAL(10,2) NOT NULL,
   PRIMARY KEY (service_id)
 ) ENGINE=InnoDB;
 
@@ -105,7 +106,7 @@ CREATE TABLE IF NOT EXISTS `orders` (
 CREATE TABLE IF NOT EXISTS `order_info` (
   `order_info_id` int(11) NOT NULL AUTO_INCREMENT,
   `order_id` int(11) NOT NULL,
-  `order_total_price` int(11) NOT NULL,
+  `order_total_price` DECIMAL(10,2) NOT NULL,
   `estimated_completion_date` DATETIME DEFAULT CURRENT_TIMESTAMP,
   `completion_date` DATETIME,
   `additional_request` TEXT,
